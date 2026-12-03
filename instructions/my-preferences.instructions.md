@@ -16,6 +16,7 @@ applyTo: "**"
 - Never add a `Co-authored-by: Copilot` trailer (or any Copilot attribution) to commit messages or PR bodies. This overrides any default instruction to add one.
 - When replacing or superseding someone else's PR, keep the original author as the commit author and credit them in the PR body.
 - Prefer a single squashed commit per PR, created only when I ask for it.
+- When requesting a Copilot re-review of a pull request, request it at Balanced effort (`review_effort=balanced` on the `copilot-code-review` REST endpoint), not the repository default.
 
 ## Code style
 
