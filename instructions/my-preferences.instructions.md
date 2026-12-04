@@ -17,6 +17,7 @@ applyTo: "**"
 - When replacing or superseding someone else's PR, keep the original author as the commit author and credit them in the PR body.
 - Prefer a single squashed commit per PR, created only when I ask for it.
 - When requesting a Copilot re-review of a pull request, request it at Balanced effort (`review_effort=balanced` on the `copilot-code-review` REST endpoint), not the repository default.
+- Whenever you mention a pull request to me (created, updated, reviewed or just referenced), include a clickable link to it with its full URL. Never show me a PR as a bare number or `owner/repo#N` alone.
 
 ## Code style
 
