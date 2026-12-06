@@ -34,7 +34,7 @@ that touches behavior — new code, bug fixes, refactors.
 Write a failing test that reproduces the bug at the lowest level (rule 1) *before*
 changing production code. Even if the bug was reported through the UI, push the
 reproduction down until it no longer fails. The fix is done when that test is green
-and no other test went red.
+and no other test of the touched area went red.
 
 ## New code: test-first
 
@@ -43,6 +43,20 @@ after. Shape the API so the lowest-level test is possible — pure functions and
 injectable dependencies over designs that can only be exercised through an
 integration round trip. If a contract cannot be tested below the integration level,
 say so and explain why.
+
+## Running tests: targeted, not the full suite
+
+Do not run the full test suite unless I ask for it. It is slow and kills turnaround
+time on feature work. This overrides a repository's instruction to run the whole
+suite on the final pass.
+
+- Run only the tests for the area the change touches: the new or changed test, plus
+  the existing tests of the code it modifies.
+- Run the full suite on your own only when it is absolutely needed to verify a global
+  change, one whose effects cannot be covered by targeted tests (for example a change
+  to shared test infrastructure, the build, or a base class used everywhere). Say why
+  before running it.
+- In the final reply, state which tests were run and that the full suite was not.
 
 ## Report coverage when the change is green
 
