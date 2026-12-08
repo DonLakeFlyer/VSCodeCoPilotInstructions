@@ -52,10 +52,17 @@ suite on the final pass.
 
 - Run only the tests for the area the change touches: the new or changed test, plus
   the existing tests of the code it modifies.
-- Run the full suite on your own only when it is absolutely needed to verify a global
-  change, one whose effects cannot be covered by targeted tests (for example a change
-  to shared test infrastructure, the build, or a base class used everywhere). Say why
-  before running it.
+- Never start a full-suite run on your own. If you believe one is truly justified, ask
+  me first: name the specific risk that no targeted test covers and wait for my
+  answer. CI runs the full suite on every push, so "to be safe" is not a reason.
+- These do not justify a full run, alone or together: a dependency or version bump
+  that builds cleanly, a change that touches many files, a review or fix round, a
+  "final pass" or definition-of-done step, and a recommendation from a skill, a
+  review finding or your own earlier report. Widen the targeted set to the tests of
+  the affected areas instead.
+- A request such as "fix the recommended items" does not authorize a full run, even
+  when one of those items suggests it. Only an explicit request to run the full suite
+  does.
 - In the final reply, state which tests were run and that the full suite was not.
 
 ## Report coverage when the change is green
