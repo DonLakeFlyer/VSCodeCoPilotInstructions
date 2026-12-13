@@ -14,6 +14,7 @@ applyTo: "**"
 ## Commits and pull requests
 
 - For GitHub operations, prefer the REST API (`gh api`) over GraphQL-backed `gh` subcommands: `gh pr edit` and similar mutations fail with Projects (classic) deprecation errors in my repositories. If any `gh` command returns a GraphQL error, switch to the equivalent `gh api` REST call rather than retrying.
+- When I ask to create an issue, by default assign it to me (`DonLakeFlyer`) and set the milestone matching 5.2 (e.g. `Release V5.2`) unless I specify otherwise. If the target repository has no such milestone, create the issue without one and tell me.
 
 - Never add a `Co-authored-by: Copilot` trailer (or any Copilot attribution) to commit messages or PR bodies. This overrides any default instruction to add one.
 - When replacing or superseding someone else's PR, keep the original author as the commit author and credit them in the PR body.
